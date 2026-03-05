@@ -1,0 +1,17 @@
+﻿@model Mission07_Mitton.Models.Movie
+
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<div class="container mt-4">
+    <h2>Delete Movie</h2>
+    <p>Are you sure you want to permanently delete <strong>@Model.Title</strong> from the collection?</p>
+
+    <form method="post" asp-controller="Home" asp-action="Delete">
+        <input type="hidden" asp-for="MovieId" />
+
+        <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+        <a asp-controller="Home" asp-action="MovieList" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

@@ -1,6 +1,7 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Mission07_Mitton.Models;
+using System.Linq;
 
 namespace Mission07_Mitton.Controllers
 {
@@ -8,7 +9,6 @@ namespace Mission07_Mitton.Controllers
     {
         private MovieContext _context;
 
-        // Constructor to bring in the database context
         public HomeController(MovieContext temp)
         {
             _context = temp;
@@ -27,23 +27,73 @@ namespace Mission07_Mitton.Controllers
         [HttpGet]
         public IActionResult AddMovie()
         {
-            return View();
+            return View(new Movie());
         }
 
         [HttpPost]
         public IActionResult AddMovie(Movie response)
         {
-            // If the required fields are filled out correctly
             if (ModelState.IsValid)
             {
-                _context.Movies.Add(response); // Add record to the database
-                _context.SaveChanges();        // Save the changes
+                _context.Movies.Add(response);
+                _context.SaveChanges();
 
                 return View("Confirmation", response);
             }
 
-            // If data is invalid, reload the form so they can fix it
             return View(response);
+        }
+
+        [HttpGet]
+        public IActionResult MovieList()
+        {
+            var movies = _context.Movies
+                .Include(x => x.Category)
+                .OrderBy(x => x.Title)
+                .ToList();
+
+            return View(movies);
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var recordToEdit = _context.Movies
+                .Single(x => x.MovieId == id);
+
+            return View("AddMovie", recordToEdit);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Movie updatedInfo)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Update(updatedInfo);
+                _context.SaveChanges();
+
+                return RedirectToAction("MovieList");
+            }
+
+            return View("AddMovie", updatedInfo);
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var recordToDelete = _context.Movies
+                .Single(x => x.MovieId == id);
+
+            return View(recordToDelete);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(Movie application)
+        {
+            _context.Movies.Remove(application);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieList");
         }
     }
 }

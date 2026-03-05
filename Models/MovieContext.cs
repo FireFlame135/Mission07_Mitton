@@ -10,5 +10,6 @@ namespace Mission07_Mitton.Models
         }
 
         public DbSet<Movie> Movies { get; set; }
+        public DbSet<Category> Categories { get; set; } // Added Categories table
     }
 }

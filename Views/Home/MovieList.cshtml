@@ -1,0 +1,42 @@
+﻿@model List<Mission07_Mitton.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movie Collection";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Joel's Movie Collection</h2>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Category</th>
+                <th>Director</th>
+                <th>Rating</th>
+                <th>Edited</th>
+                <th>On Plex</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.Title</td>
+                    <td>@m.Year</td>
+                    <td>@(m.Category != null ? m.Category.CategoryName : "None")</td>
+                    <td>@m.Director</td>
+                    <td>@m.Rating</td>
+                    <td>@(m.Edited ? "Yes" : "No")</td>
+                    <td>@(m.CopiedToPlex ? "Yes" : "No")</td>
+                    <td>
+                        <a class="btn btn-warning btn-sm" asp-controller="Home" asp-action="Edit" asp-route-id="@m.MovieId">Edit</a>
+                        <a class="btn btn-danger btn-sm" asp-controller="Home" asp-action="Delete" asp-route-id="@m.MovieId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
