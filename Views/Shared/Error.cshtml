@@ -8,6 +8,7 @@
 
 @if (Model.ShowRequestId)
 {
+    @* Request ids help correlate user-facing errors with server logs. *@
     <p>
         <strong>Request ID:</strong> <code>@Model.RequestId</code>
     </p>

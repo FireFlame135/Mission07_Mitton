@@ -9,8 +9,10 @@ namespace Mission07_Mitton.Models
         [Required]
         public int MovieId { get; set; }
 
-        // Foreign Key relationship setup
+        // Optional foreign key; category can be left blank.
         public int? CategoryId { get; set; }
+
+        // Navigation property used when including category details in queries.
         [ForeignKey("CategoryId")]
         public Category? Category { get; set; }
 
@@ -18,6 +20,7 @@ namespace Mission07_Mitton.Models
         public string Title { get; set; } = "";
 
         [Required(ErrorMessage = "Year is required.")]
+        // Restrict years to realistic values for film releases.
         [Range(1888, 2026, ErrorMessage = "Year must be 1888 or later.")]
         public int Year { get; set; }
 
@@ -33,6 +36,7 @@ namespace Mission07_Mitton.Models
         [Required]
         public bool CopiedToPlex { get; set; }
 
+        // Keep notes short so they stay readable in list/table views.
         [MaxLength(25, ErrorMessage = "Notes must be limited to 25 characters.")]
         public string? Notes { get; set; }
     }

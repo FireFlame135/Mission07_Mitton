@@ -1,3 +1,4 @@
+/* Base type scale across breakpoints. */
 html {
   font-size: 14px;
 }
@@ -9,9 +10,11 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  /* Improve keyboard focus visibility against light backgrounds. */
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
+/* Keep the footer anchored near the bottom of shorter pages. */
 html {
   position: relative;
   min-height: 100%;
@@ -22,6 +25,7 @@ body {
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  /* Right-align placeholder text until the input receives focus. */
   color: var(--bs-secondary-color);
   text-align: end;
 }

@@ -7,10 +7,12 @@
 <div class="container mt-4">
     <h2>Add or Edit a Movie</h2>
 
+    @* Hidden id allows the same form to create new rows and update existing rows. *@
     <form method="post">
         <input type="hidden" asp-for="MovieId" />
 
         <div class="form-group mb-3">
+            @* Category ids map to seeded/known category records in the database. *@
             <label asp-for="CategoryId">Category:</label>
             <select asp-for="CategoryId" class="form-control" required>
                 <option value="">Select a Category...</option>

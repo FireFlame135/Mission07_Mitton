@@ -7,6 +7,8 @@ namespace Mission07_Mitton.Models
         [Key]
         [Required]
         public int CategoryId { get; set; }
+
+        // Display name shown in dropdowns and movie list pages.
         public string CategoryName { get; set; } = "";
     }
 }

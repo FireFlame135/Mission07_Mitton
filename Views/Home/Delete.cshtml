@@ -8,6 +8,7 @@
     <h2>Delete Movie</h2>
     <p>Are you sure you want to permanently delete <strong>@Model.Title</strong> from the collection?</p>
 
+    @* Posts back only the id needed to delete the selected movie. *@
     <form method="post" asp-controller="Home" asp-action="Delete">
         <input type="hidden" asp-for="MovieId" />
 

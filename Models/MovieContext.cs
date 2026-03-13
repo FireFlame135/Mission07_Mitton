@@ -9,7 +9,9 @@ namespace Mission07_Mitton.Models
         {
         }
 
+        // Table for movie records entered through the app.
         public DbSet<Movie> Movies { get; set; }
-        public DbSet<Category> Categories { get; set; } // Added Categories table
+        // Lookup table for movie categories shown in the UI.
+        public DbSet<Category> Categories { get; set; }
     }
 }

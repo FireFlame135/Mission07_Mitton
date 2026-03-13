@@ -7,6 +7,7 @@ namespace Mission07_Mitton.Controllers
 {
     public class HomeController : Controller
     {
+        // EF context used for querying and saving movie data.
         private MovieContext _context;
 
         public HomeController(MovieContext temp)
@@ -27,12 +28,14 @@ namespace Mission07_Mitton.Controllers
         [HttpGet]
         public IActionResult AddMovie()
         {
+            // Reuse the same form for both create and edit workflows.
             return View(new Movie());
         }
 
         [HttpPost]
         public IActionResult AddMovie(Movie response)
         {
+            // Only save when validation attributes in the model pass.
             if (ModelState.IsValid)
             {
                 _context.Movies.Add(response);
@@ -47,6 +50,7 @@ namespace Mission07_Mitton.Controllers
         [HttpGet]
         public IActionResult MovieList()
         {
+            // Eager-load category names so the list view can show friendly labels.
             var movies = _context.Movies
                 .Include(x => x.Category)
                 .OrderBy(x => x.Title)
@@ -58,6 +62,7 @@ namespace Mission07_Mitton.Controllers
         [HttpGet]
         public IActionResult Edit(int id)
         {
+            // Load the existing row and send it back through the AddMovie form.
             var recordToEdit = _context.Movies
                 .Single(x => x.MovieId == id);
 
@@ -67,6 +72,7 @@ namespace Mission07_Mitton.Controllers
         [HttpPost]
         public IActionResult Edit(Movie updatedInfo)
         {
+            // Persist edits and return to the list on success.
             if (ModelState.IsValid)
             {
                 _context.Update(updatedInfo);
@@ -81,6 +87,7 @@ namespace Mission07_Mitton.Controllers
         [HttpGet]
         public IActionResult Delete(int id)
         {
+            // Show a confirmation page before deleting the selected movie.
             var recordToDelete = _context.Movies
                 .Single(x => x.MovieId == id);
 
@@ -90,6 +97,7 @@ namespace Mission07_Mitton.Controllers
         [HttpPost]
         public IActionResult Delete(Movie application)
         {
+            // Remove the record after confirmation.
             _context.Movies.Remove(application);
             _context.SaveChanges();
 
